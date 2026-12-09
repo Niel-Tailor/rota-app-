@@ -10,12 +10,13 @@
   "lint": "eslint .",
   "format": "prettier --write .",
   "format:check": "prettier --check .",
-  "typecheck": "tsc --noEmit"
+  "typecheck": "tsc --noEmit",
+  "postinstall": "prisma generate"
 },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/cors": "^2.8.19",

@@ -1,0 +1,66 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  EMPLOYEE
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(EMPLOYEE)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  shifts           Shift[]
+  timeOffRequests  TimeOffRequest[] @relation("RequestedBy")
+  reviewedRequests TimeOffRequest[] @relation("ReviewedBy")
+}
+
+model Shift {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  start     DateTime
+  end       DateTime
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([start])
+  @@index([userId, start])
+}
+
+model TimeOffRequest {
+  id           Int           @id @default(autoincrement())
+  userId       Int
+  user         User          @relation("RequestedBy", fields: [userId], references: [id])
+  startDate    DateTime      @db.Date
+  endDate      DateTime      @db.Date
+  reason       String?
+  status       RequestStatus @default(PENDING)
+  reviewedById Int?
+  reviewedBy   User?         @relation("ReviewedBy", fields: [reviewedById], references: [id])
+  reviewedAt   DateTime?
+  createdAt    DateTime      @default(now())
+
+  @@index([userId])
+  @@index([status])
+}

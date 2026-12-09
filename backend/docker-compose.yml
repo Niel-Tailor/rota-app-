@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:17
+    container_name: rota-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rota
+      POSTGRES_PASSWORD: rota
+      POSTGRES_DB: rota
+    ports:
+      - "5432:5432"
+    volumes:
+      - rota-db-data:/var/lib/postgresql/data
+
+volumes:
+  rota-db-data:
+  

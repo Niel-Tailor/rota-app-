@@ -5,7 +5,7 @@ import globals from "globals";
 import prettier from "eslint-config-prettier";
 
 export default defineConfig([
-  { ignores: ["dist/", "node_modules/", "coverage/"] },
+  { ignores: ["dist/", "node_modules/", "coverage/", "src/generated/"] },
   js.configs.recommended,
   tseslint.configs.recommended,
   {
